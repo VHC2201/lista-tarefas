@@ -1,3 +1,4 @@
+
 $db_host = 'localhost';
 $db_name = 'db_lista_tarefa';
 $db_user = 'root';

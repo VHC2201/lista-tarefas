@@ -21,14 +21,25 @@ switch ($acao) {
             echo json_encode(['status' => 'erro', 'mensagem' => 'O titulo é obrigatório.']);
             exit;
         }
-        $stmt = $pdo->prepare("INSERT INTO tarefas (titulo, descricao) VALUES (?, ?");
-        $stmt->execute([$titulos, $descricao]);
+        $stmt = $pdo->prepare("INSERT INTO tarefas (titulo, descricao) VALUES (?, ?)");
+        $stmt->execute([$titulo, $descricao]);
 
-        echo json_encode(['status' => 'sucesso', 'mensagem' => $pdo->lastInsertId()]);
+        echo json_encode(['status' => 'sucesso', 'id' => $pdo->lastInsertId()]);
         break;
 
     case 'atualizar_status':
-        $id = $POST['id'] ?? 0;
+        
+        $id = $_POST['id'] ?? 0;
+        $status = $_POST['status'] ?? 'pendente';
+        
+        $stmt = $pdo->prepare("UPDATE tarefas SET status = ? WHERE id = ?");
+        $stmt->execute([$status, $id]);
+
+        echo json_encode(['status' => 'sucesso']);
+        break;
+
+    case 'excluir':
+        $id = $_POST['id'] ?? 0;
         
         $stmt = $pdo->prepare("DELETE FREOM tarefas WHERE id = ?");
         $stmt->execute([$id]);

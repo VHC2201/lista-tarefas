@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Tarefas</title>
-    <link href="https://cdn,jsdelivr.net/npm/bootstrap@5.3.3/dist/css/boostrap.min.css" rel ="stylesheet">
-    <link ref="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/mins.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel ="stylesheet">
+    <link ref="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
     <style>
         body {
             background-color: #f4f6f9;
@@ -73,7 +73,7 @@
                             $('#lista-tarefas').append('<li class="list-group-item text-center">Nenhuma tarefa cadastrada.</li>');
 
                         } else {
-                            tarefas.forEaach(function(tarefa) {
+                            tarefas.forEach(function(tarefa) {
                                 let isChecked = tarefa.status === 'concluida' ? 'checked' : '';
                                 let taskClass = tarefa.status === 'concluida' ? 'task-done' : '';
 
@@ -117,7 +117,7 @@
             });
         });
 
-        $('#lista-trefas').on('change', '.checkbox-status', function() {
+        $('#lista-tarefas').on('change', '.checkbox-status', function() {
             let id = $(this).data('id');
             let status = $(this).is(':checked') ? 'concluida' : 'pendente';
 
